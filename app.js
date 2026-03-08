@@ -12,9 +12,8 @@ class MarbleBagDemo {
     init() {
         this.setupSliders();
         this.setupSamplingOptions();
+        this.setupNavigation();
         this.setupButtons();
-        this.renderBag();
-        this.updateProbabilities();
     }
 
     setupSliders() {
@@ -32,9 +31,16 @@ class MarbleBagDemo {
                 const value = parseInt(e.target.value);
                 countDisplay.textContent = value;
                 this.initialCounts[color] = value;
-                this.resetBag();
+                this.updateTotalCount();
             });
         });
+        
+        this.updateTotalCount();
+    }
+
+    updateTotalCount() {
+        const total = Object.values(this.initialCounts).reduce((a, b) => a + b, 0);
+        document.getElementById('total-count').textContent = total;
     }
 
     setupSamplingOptions() {
@@ -43,9 +49,42 @@ class MarbleBagDemo {
         radios.forEach(radio => {
             radio.addEventListener('change', (e) => {
                 this.withReplacement = e.target.value === 'with';
-                this.resetBag();
             });
         });
+    }
+
+    setupNavigation() {
+        const startBtn = document.getElementById('start-btn');
+        const backBtn = document.getElementById('back-btn');
+        
+        startBtn.addEventListener('click', () => this.startSampling());
+        backBtn.addEventListener('click', () => this.goBack());
+    }
+
+    startSampling() {
+        const total = Object.values(this.initialCounts).reduce((a, b) => a + b, 0);
+        if (total === 0) {
+            alert('Please add at least one marble to the bag!');
+            return;
+        }
+        
+        this.currentCounts = { ...this.initialCounts };
+        this.drawnMarbles = [];
+        
+        document.getElementById('setup-screen').classList.remove('active');
+        document.getElementById('sampling-screen').classList.add('active');
+        
+        const modeDisplay = document.getElementById('sampling-mode-display');
+        modeDisplay.textContent = this.withReplacement ? 'With Replacement' : 'Without Replacement';
+        
+        this.renderBag();
+        this.renderDrawnMarbles();
+        this.updateProbabilities();
+    }
+
+    goBack() {
+        document.getElementById('sampling-screen').classList.remove('active');
+        document.getElementById('setup-screen').classList.add('active');
     }
 
     setupButtons() {
@@ -58,10 +97,6 @@ class MarbleBagDemo {
 
     getTotalMarbles() {
         return Object.values(this.currentCounts).reduce((a, b) => a + b, 0);
-    }
-
-    getInitialTotal() {
-        return Object.values(this.initialCounts).reduce((a, b) => a + b, 0);
     }
 
     renderBag() {
@@ -78,9 +113,7 @@ class MarbleBagDemo {
             }
         });
         
-        document.getElementById('total-count').textContent = this.getInitialTotal();
         document.getElementById('remaining-count').textContent = this.getTotalMarbles();
-        
         this.updateDrawButton();
     }
 
@@ -110,7 +143,7 @@ class MarbleBagDemo {
             this.renderBag();
             this.renderDrawnMarbles();
             this.updateProbabilities();
-        }, 300);
+        }, 250);
     }
 
     animateDrawing(color) {
@@ -129,16 +162,20 @@ class MarbleBagDemo {
         
         if (this.drawnMarbles.length === 0) {
             container.innerHTML = '<p class="empty-message">Click "Draw a Marble" to start!</p>';
-            return;
+        } else {
+            this.drawnMarbles.forEach((color, index) => {
+                const marble = document.createElement('div');
+                marble.className = `marble ${color}`;
+                if (index === this.drawnMarbles.length - 1) {
+                    marble.style.animation = 'popIn 0.3s ease-out';
+                } else {
+                    marble.style.animation = 'none';
+                }
+                container.appendChild(marble);
+            });
         }
         
-        this.drawnMarbles.forEach((color, index) => {
-            const marble = document.createElement('div');
-            marble.className = `marble ${color}`;
-            marble.style.animationDelay = `${index * 0.05}s`;
-            container.appendChild(marble);
-        });
-        
+        document.getElementById('draw-count-badge').textContent = this.drawnMarbles.length;
         document.getElementById('total-draws').textContent = this.drawnMarbles.length;
     }
 
@@ -209,7 +246,7 @@ class MarbleBagDemo {
         
         if (total === 0 && !this.withReplacement) {
             drawBtn.disabled = true;
-            drawBtn.textContent = 'Bag is Empty!';
+            drawBtn.textContent = 'Bag Empty!';
         } else {
             drawBtn.disabled = false;
             drawBtn.textContent = 'Draw a Marble!';
@@ -222,7 +259,6 @@ class MarbleBagDemo {
         this.renderBag();
         this.renderDrawnMarbles();
         this.updateProbabilities();
-        document.getElementById('total-draws').textContent = '0';
     }
 }
 

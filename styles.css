@@ -26,17 +26,49 @@ body {
 }
 
 .container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 20px;
+    min-height: 100vh;
 }
 
-header {
+/* Screen Management */
+.screen {
+    display: none;
+    min-height: 100vh;
+}
+
+.screen.active {
+    display: block;
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================== */
+/* SETUP SCREEN STYLES  */
+/* ==================== */
+
+#setup-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+#setup-screen header {
     text-align: center;
-    padding: 30px 0;
+    margin-bottom: 40px;
 }
 
-header h1 {
+#setup-screen header h1 {
     font-size: 2.5rem;
     margin-bottom: 10px;
     background: linear-gradient(90deg, var(--accent), #ff6b6b);
@@ -50,43 +82,36 @@ header h1 {
     font-size: 1.2rem;
 }
 
-.main-content {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+.setup-content {
+    max-width: 500px;
+    width: 100%;
 }
 
-@media (max-width: 1200px) {
-    .main-content {
-        grid-template-columns: 1fr;
-    }
-}
-
-.panel {
+.setup-section {
     background: var(--bg-panel);
     border-radius: 16px;
     padding: 24px;
+    margin-bottom: 20px;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
 }
 
-.panel h2 {
-    color: var(--accent);
+.setup-section h2 {
+    color: var(--text-primary);
     margin-bottom: 20px;
-    font-size: 1.3rem;
-    border-bottom: 2px solid var(--bg-card);
-    padding-bottom: 10px;
+    font-size: 1.2rem;
+    text-align: center;
 }
 
 /* Marble Sliders */
 .marble-setup {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 12px;
 }
 
 .marble-slider {
     background: var(--bg-card);
-    padding: 15px;
+    padding: 12px 16px;
     border-radius: 12px;
 }
 
@@ -94,7 +119,7 @@ header h1 {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
 .marble-icon {
@@ -117,17 +142,18 @@ header h1 {
 
 .count-display {
     background: var(--accent);
-    padding: 4px 12px;
+    padding: 2px 10px;
     border-radius: 20px;
     font-weight: bold;
-    min-width: 40px;
+    min-width: 36px;
     text-align: center;
+    font-size: 0.9rem;
 }
 
 .slider {
     width: 100%;
-    height: 8px;
-    border-radius: 4px;
+    height: 6px;
+    border-radius: 3px;
     background: var(--bg-dark);
     outline: none;
     -webkit-appearance: none;
@@ -136,8 +162,8 @@ header h1 {
 
 .slider::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
     background: var(--accent);
     cursor: pointer;
@@ -150,32 +176,32 @@ header h1 {
 }
 
 .total-marbles {
-    margin-top: 20px;
-    padding: 15px;
+    margin-top: 16px;
+    padding: 12px;
     background: var(--bg-card);
-    border-radius: 12px;
+    border-radius: 10px;
     text-align: center;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
 }
 
 .total-marbles span {
     color: var(--accent);
     font-weight: bold;
-    font-size: 1.5rem;
+    font-size: 1.3rem;
 }
 
 /* Sampling Options */
 .sampling-options {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 12px;
 }
 
 .radio-option {
     display: flex;
     align-items: flex-start;
-    gap: 15px;
-    padding: 20px;
+    gap: 12px;
+    padding: 16px;
     background: var(--bg-card);
     border-radius: 12px;
     cursor: pointer;
@@ -192,13 +218,13 @@ header h1 {
 }
 
 .radio-custom {
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
     border: 2px solid var(--text-secondary);
     border-radius: 50%;
     position: relative;
     flex-shrink: 0;
-    margin-top: 3px;
+    margin-top: 2px;
 }
 
 .radio-option input:checked + .radio-custom {
@@ -211,24 +237,105 @@ header h1 {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 12px;
-    height: 12px;
+    width: 10px;
+    height: 10px;
     background: var(--accent);
     border-radius: 50%;
 }
 
 .option-content strong {
     display: block;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
 }
 
 .option-content p {
     color: var(--text-secondary);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
 }
 
-/* Marble Bag */
-.bag-container {
+/* Buttons */
+.primary-button {
+    width: 100%;
+    padding: 16px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, var(--accent), #ff6b6b);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 5px 20px rgba(233, 69, 96, 0.4);
+    margin-top: 10px;
+}
+
+.primary-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(233, 69, 96, 0.6);
+}
+
+/* ====================== */
+/* SAMPLING SCREEN STYLES */
+/* ====================== */
+
+#sampling-screen {
+    padding: 20px;
+}
+
+.sampling-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--bg-card);
+}
+
+.back-button {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--text-secondary);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.back-button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.mode-badge {
+    background: var(--bg-card);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.sampling-content {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.sampling-main {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+    .sampling-main {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Bag Section */
+.bag-section {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -236,17 +343,17 @@ header h1 {
 }
 
 .bag {
-    width: 280px;
-    height: 220px;
+    width: 240px;
+    height: 200px;
     background: linear-gradient(180deg, #8b4513 0%, #5d3a1a 100%);
-    border-radius: 0 0 140px 140px;
+    border-radius: 0 0 120px 120px;
     position: relative;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-content: flex-end;
-    padding: 20px;
-    gap: 5px;
+    padding: 15px;
+    gap: 4px;
     overflow: hidden;
     box-shadow: inset 0 -20px 40px rgba(0, 0, 0, 0.4),
                 0 10px 30px rgba(0, 0, 0, 0.5);
@@ -255,20 +362,20 @@ header h1 {
 .bag::before {
     content: '';
     position: absolute;
-    top: -15px;
-    left: -10px;
-    right: -10px;
-    height: 40px;
+    top: -12px;
+    left: -8px;
+    right: -8px;
+    height: 35px;
     background: linear-gradient(180deg, #a0522d 0%, #8b4513 100%);
-    border-radius: 10px 10px 0 0;
+    border-radius: 8px 8px 0 0;
 }
 
 .marble {
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
-    box-shadow: inset -4px -4px 8px rgba(0, 0, 0, 0.4),
-                inset 4px 4px 8px rgba(255, 255, 255, 0.3),
+    box-shadow: inset -3px -3px 6px rgba(0, 0, 0, 0.4),
+                inset 3px 3px 6px rgba(255, 255, 255, 0.3),
                 2px 2px 4px rgba(0, 0, 0, 0.3);
     transition: all 0.3s;
     cursor: pointer;
@@ -295,12 +402,12 @@ header h1 {
 .marble.yellow { background: radial-gradient(circle at 30% 30%, #f7dc6f, var(--yellow), #d4ac0d); }
 
 .marble:hover {
-    transform: scale(1.2);
+    transform: scale(1.15);
     z-index: 10;
 }
 
 .marble.drawing {
-    animation: drawOut 0.6s ease-in-out forwards;
+    animation: drawOut 0.5s ease-in-out forwards;
 }
 
 @keyframes drawOut {
@@ -308,7 +415,7 @@ header h1 {
         transform: scale(1);
     }
     50% {
-        transform: scale(1.5) translateY(-30px);
+        transform: scale(1.4) translateY(-25px);
     }
     100% {
         transform: scale(0);
@@ -316,22 +423,27 @@ header h1 {
     }
 }
 
+.bag-actions {
+    display: flex;
+    gap: 10px;
+}
+
 .draw-button {
-    padding: 15px 40px;
-    font-size: 1.2rem;
+    padding: 12px 30px;
+    font-size: 1.1rem;
     font-weight: bold;
     background: linear-gradient(135deg, var(--accent), #ff6b6b);
     color: white;
     border: none;
-    border-radius: 30px;
+    border-radius: 25px;
     cursor: pointer;
     transition: all 0.3s;
-    box-shadow: 0 5px 20px rgba(233, 69, 96, 0.4);
+    box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
 }
 
 .draw-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 30px rgba(233, 69, 96, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(233, 69, 96, 0.5);
 }
 
 .draw-button:disabled {
@@ -342,12 +454,12 @@ header h1 {
 }
 
 .reset-button {
-    padding: 10px 25px;
+    padding: 12px 20px;
     font-size: 1rem;
     background: transparent;
     color: var(--text-secondary);
-    border: 2px solid var(--text-secondary);
-    border-radius: 20px;
+    border: 1px solid var(--text-secondary);
+    border-radius: 25px;
     cursor: pointer;
     transition: all 0.3s;
 }
@@ -357,31 +469,45 @@ header h1 {
     color: var(--accent);
 }
 
-/* Drawn Marbles */
-.drawn-marbles {
-    margin-top: 25px;
-    padding-top: 20px;
-    border-top: 2px solid var(--bg-card);
+/* Drawn Section */
+.drawn-section {
+    background: var(--bg-panel);
+    border-radius: 16px;
+    padding: 20px;
 }
 
-.drawn-marbles h3 {
+.drawn-section h3 {
     margin-bottom: 15px;
     color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.count-badge {
+    background: var(--accent);
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    color: white;
 }
 
 .drawn-container {
-    min-height: 60px;
+    min-height: 80px;
+    max-height: 200px;
+    overflow-y: auto;
     background: var(--bg-card);
     border-radius: 12px;
     padding: 15px;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
+    gap: 6px;
+    align-items: flex-start;
+    align-content: flex-start;
 }
 
 .drawn-container .marble {
-    animation: popIn 0.4s ease-out;
+    animation: popIn 0.3s ease-out;
 }
 
 @keyframes popIn {
@@ -389,7 +515,7 @@ header h1 {
         transform: scale(0);
     }
     60% {
-        transform: scale(1.2);
+        transform: scale(1.15);
     }
     100% {
         transform: scale(1);
@@ -401,51 +527,65 @@ header h1 {
     font-style: italic;
     width: 100%;
     text-align: center;
+    padding: 20px 0;
 }
 
-/* Probability Display */
-.probability-display {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
+/* Probability Section */
+.probability-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
 }
 
-.prob-section h3 {
+@media (max-width: 600px) {
+    .probability-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+.prob-column {
+    background: var(--bg-panel);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.prob-column h3 {
     color: var(--text-secondary);
-    font-size: 1rem;
+    font-size: 0.95rem;
     margin-bottom: 15px;
+    text-align: center;
 }
 
 .prob-bars {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
 }
 
 .prob-bar-container {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
 .prob-bar-container .marble-icon {
+    width: 20px;
+    height: 20px;
     flex-shrink: 0;
 }
 
 .prob-bar-wrapper {
     flex: 1;
-    height: 24px;
+    height: 20px;
     background: var(--bg-dark);
-    border-radius: 12px;
+    border-radius: 10px;
     overflow: hidden;
-    position: relative;
 }
 
 .prob-bar {
     height: 100%;
-    border-radius: 12px;
-    transition: width 0.5s ease-out;
-    position: relative;
+    border-radius: 10px;
+    transition: width 0.4s ease-out;
 }
 
 .prob-bar.red { background: linear-gradient(90deg, var(--red), #ff6b6b); }
@@ -454,66 +594,29 @@ header h1 {
 .prob-bar.yellow { background: linear-gradient(90deg, var(--yellow), #f7dc6f); }
 
 .prob-value {
-    min-width: 80px;
+    min-width: 50px;
     text-align: right;
     font-weight: bold;
+    font-size: 0.9rem;
     font-family: 'Courier New', monospace;
 }
 
 .prob-fraction {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     color: var(--text-secondary);
-    min-width: 60px;
-}
-
-/* Stats Summary */
-.stats-summary {
-    display: flex;
-    gap: 20px;
-    margin-top: 25px;
-    padding-top: 20px;
-    border-top: 2px solid var(--bg-card);
-}
-
-.stat-item {
-    flex: 1;
-    background: var(--bg-card);
-    padding: 15px;
-    border-radius: 12px;
+    min-width: 45px;
     text-align: center;
 }
 
-.stat-label {
-    display: block;
+.remaining-info {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid var(--bg-card);
+    text-align: center;
     color: var(--text-secondary);
     font-size: 0.9rem;
-    margin-bottom: 5px;
 }
 
-.stat-value {
-    font-size: 1.8rem;
-    font-weight: bold;
+.remaining-info strong {
     color: var(--accent);
-}
-
-/* Footer */
-footer {
-    text-align: center;
-    padding: 30px;
-    color: var(--text-secondary);
-    margin-top: 30px;
-}
-
-/* Animations */
-@keyframes pulse {
-    0%, 100% {
-        box-shadow: 0 0 0 0 rgba(233, 69, 96, 0.4);
-    }
-    50% {
-        box-shadow: 0 0 0 10px rgba(233, 69, 96, 0);
-    }
-}
-
-.highlight {
-    animation: pulse 1s ease-in-out;
 }
