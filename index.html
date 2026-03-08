@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Probability Sampling Demo - Marble Bag</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎱 Marble Bag Probability Demo</h1>
+            <p class="subtitle">Learn about probability through sampling!</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Setup Panel -->
+            <section class="panel setup-panel">
+                <h2>1. Setup Your Marble Bag</h2>
+                <div class="marble-setup">
+                    <div class="marble-slider" data-color="red">
+                        <div class="slider-header">
+                            <span class="marble-icon red"></span>
+                            <span class="color-label">Red Marbles</span>
+                            <span class="count-display">5</span>
+                        </div>
+                        <input type="range" min="0" max="20" value="5" class="slider">
+                    </div>
+                    <div class="marble-slider" data-color="blue">
+                        <div class="slider-header">
+                            <span class="marble-icon blue"></span>
+                            <span class="color-label">Blue Marbles</span>
+                            <span class="count-display">5</span>
+                        </div>
+                        <input type="range" min="0" max="20" value="5" class="slider">
+                    </div>
+                    <div class="marble-slider" data-color="green">
+                        <div class="slider-header">
+                            <span class="marble-icon green"></span>
+                            <span class="color-label">Green Marbles</span>
+                            <span class="count-display">3</span>
+                        </div>
+                        <input type="range" min="0" max="20" value="3" class="slider">
+                    </div>
+                    <div class="marble-slider" data-color="yellow">
+                        <div class="slider-header">
+                            <span class="marble-icon yellow"></span>
+                            <span class="color-label">Yellow Marbles</span>
+                            <span class="count-display">2</span>
+                        </div>
+                        <input type="range" min="0" max="20" value="2" class="slider">
+                    </div>
+                </div>
+                <div class="total-marbles">
+                    Total Marbles in Bag: <span id="total-count">15</span>
+                </div>
+            </section>
+
+            <!-- Sampling Options -->
+            <section class="panel options-panel">
+                <h2>2. Choose Sampling Method</h2>
+                <div class="sampling-options">
+                    <label class="radio-option">
+                        <input type="radio" name="sampling" value="with" checked>
+                        <span class="radio-custom"></span>
+                        <div class="option-content">
+                            <strong>With Replacement</strong>
+                            <p>Marble goes back in the bag after each draw</p>
+                        </div>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="sampling" value="without">
+                        <span class="radio-custom"></span>
+                        <div class="option-content">
+                            <strong>Without Replacement</strong>
+                            <p>Marble stays out after each draw</p>
+                        </div>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Marble Bag Visualization -->
+            <section class="panel bag-panel">
+                <h2>3. Draw Marbles!</h2>
+                <div class="bag-container">
+                    <div class="bag" id="marble-bag">
+                        <!-- Marbles will be dynamically added here -->
+                    </div>
+                    <button id="draw-btn" class="draw-button">Draw a Marble!</button>
+                    <button id="reset-btn" class="reset-button">Reset Bag</button>
+                </div>
+                <div class="drawn-marbles">
+                    <h3>Drawn Marbles</h3>
+                    <div id="drawn-container" class="drawn-container">
+                        <p class="empty-message">Click "Draw a Marble" to start!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Probability Display -->
+            <section class="panel probability-panel">
+                <h2>4. Live Probabilities</h2>
+                <div class="probability-display">
+                    <div class="prob-section current-probs">
+                        <h3>Current Probability (Next Draw)</h3>
+                        <div id="current-probabilities" class="prob-bars">
+                            <!-- Probability bars will be dynamically added -->
+                        </div>
+                    </div>
+                    <div class="prob-section observed-probs">
+                        <h3>Observed Frequency (What We've Drawn)</h3>
+                        <div id="observed-frequencies" class="prob-bars">
+                            <!-- Frequency bars will be dynamically added -->
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-summary">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Draws:</span>
+                        <span id="total-draws" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Marbles Remaining:</span>
+                        <span id="remaining-count" class="stat-value">15</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>Data Science Bootcamp - Probability Sampling Demo</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
